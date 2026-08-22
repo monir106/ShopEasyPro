@@ -1,0 +1,54 @@
+/* ShopEasy V5.8.17 — final mobile cleanup */
+
+/* Keep ONLY the newer Home/Menu/Profile/Wishlist/Cart navigation on phones. */
+@media (max-width: 700px){
+  .v55-bottom-nav{display:none!important;visibility:hidden!important;pointer-events:none!important}
+  body{padding-bottom:88px!important}
+
+  /* product image actions: compact, touch friendly, never cover product image */
+  .premium-product-card .product-image-box{position:relative!important;overflow:hidden!important}
+  .premium-product-card .quick-actions{
+    left:auto!important;right:10px!important;bottom:10px!important;width:auto!important;
+    display:flex!important;gap:7px!important;opacity:1!important;transform:none!important;
+    z-index:20!important;pointer-events:auto!important;
+  }
+  .premium-product-card .quick-actions button{
+    flex:0 0 40px!important;width:40px!important;height:40px!important;padding:0!important;
+    display:grid!important;place-items:center!important;border-radius:50%!important;
+    font-size:0!important;background:rgba(8,21,47,.92)!important;color:#fff!important;
+    border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 8px 20px rgba(15,23,42,.28)!important;
+    pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;
+  }
+  .premium-product-card .quick-actions button i{font-size:15px!important;pointer-events:none!important}
+  .premium-product-card .quick-actions button.active{background:linear-gradient(135deg,#2563eb,#7c3aed)!important}
+  .premium-product-card .premium-tag{left:10px!important;bottom:11px!important;z-index:18!important}
+  .premium-product-card .product-image-link{position:relative!important;z-index:1!important}
+  .premium-product-card .wishlist-icon{z-index:22!important}
+
+  /* compare bar must not collide with bottom navigation */
+  .compare-bar{bottom:92px!important;width:calc(100% - 24px)!important;max-width:430px!important}
+
+  /* install popup = small mini card above bottom navigation */
+  .se-app-install-overlay{
+    left:auto!important;right:12px!important;bottom:92px!important;
+    width:min(310px,calc(100vw - 24px))!important;
+  }
+  .se-app-install-card{padding:12px!important;border-radius:16px!important;box-shadow:0 14px 40px rgba(15,23,42,.24)!important}
+  .se-app-install-top{gap:9px!important;padding-right:28px!important}
+  .se-app-install-icon{width:42px!important;height:42px!important;border-radius:12px!important;flex:0 0 42px!important}
+  .se-app-install-copy small{font-size:.58rem!important}
+  .se-app-install-copy h3{font-size:.88rem!important;line-height:1.25!important;margin:1px 0!important}
+  .se-app-install-copy p{display:none!important}
+  .se-app-install-benefits{display:none!important}
+  .se-app-install-actions{display:block!important;margin-top:9px!important}
+  .se-app-install-actions button,.se-app-install-actions a{width:100%!important;padding:9px 10px!important;border-radius:10px!important;font-size:10px!important}
+  .se-app-install-close{width:27px!important;height:27px!important;right:7px!important;top:7px!important}
+  .se-app-ios-help{font-size:.68rem!important;padding:8px!important;margin-top:7px!important}
+}
+
+@media (max-width: 420px){
+  .se-app-install-overlay{right:10px!important;bottom:86px!important;width:min(286px,calc(100vw - 20px))!important}
+  .premium-product-card .quick-actions button{width:36px!important;height:36px!important;flex-basis:36px!important}
+  .premium-product-card .quick-actions button i{font-size:14px!important}
+  .premium-product-card .premium-tag{font-size:9px!important;padding:4px 8px!important}
+}
