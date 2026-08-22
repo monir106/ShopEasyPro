@@ -15,7 +15,7 @@
   const labelFromValue = value => ({pending:'Order Placed', confirmed:'Confirmed', packed:'Packed', shipped:'Shipped', 'out-for-delivery':'Out for Delivery', delivered:'Delivered', cancelled:'Cancelled'}[value] || 'Order Placed');
   const cssStatus = status => (statusMap[status]?.[0] || String(status || 'pending').toLowerCase().replaceAll(' ', '-'));
 
-  function orders() { return read('shopEasyOrders', []); }
+  function orders() { const all=read('shopEasyAdminAllOrders', null); return Array.isArray(all)?all:read('shopEasyOrders', []); }
   function users() { return read('shopEasyUsers', []); }
   function loginAudit() { return read('shopEasyLoginAudit', []); }
   const userKey = user => String(user?.phone || user?.email || user?.id || '').toLowerCase();
@@ -87,16 +87,13 @@
       const initials = String(user.name || 'User').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
       const events = lastEventsFor(user);
       const last = events[0] || {};
-      const role = user.role === 'admin' ? 'Administrator' : 'Customer';
+      const role = user.role === 'owner' ? 'Owner' : user.role === 'manager' ? 'Manager' : user.role === 'admin' ? 'Administrator' : 'Customer';
       return `<tr>
         <td><div class="admin-customer"><span>${escapeHtml(initials)}</span><div><strong>${escapeHtml(user.name || 'Customer')}</strong><small>${escapeHtml(role)}</small></div></div></td>
         <td>${escapeHtml(user.email || '—')}</td>
         <td>${escapeHtml(user.phone || '—')}</td>
         <td>${count}</td>
         <td>${escapeHtml(user.joinedAt || 'Recently')}</td>
-        <td><strong>${escapeHtml(user.lastLogin || last.loginAt || 'Not logged')}</strong><br><small>${escapeHtml(user.lastLoginMethod || last.method || '—')}</small></td>
-        <td>${Number(user.loginCount || events.length || 0).toLocaleString('en-IN')}</td>
-        <td>${escapeHtml(user.lastDevice || last.device || 'Unknown')}<br><small>${escapeHtml(user.lastBrowser || last.browser || '')}</small></td>
         <td><span class="admin-status active">Active</span></td>
         <td><button class="table-btn edit se-user-details-btn" data-user-key="${escapeHtml(userKey(user))}"><i class="fas fa-eye"></i> Details</button></td>
       </tr>`;
@@ -113,7 +110,7 @@
     const spend = orderList.filter(o => o.status !== 'Cancelled').reduce((sum,o)=>sum+Number(o.total||0),0);
     const rows = [
       ['Full name', user.name], ['Mobile number', user.phone], ['Email address', user.email],
-      ['Account role', user.role === 'admin' ? 'Administrator + Vendor' : 'Customer'], ['User ID', user.id],
+      ['Account role', user.role === 'owner' ? 'Owner — Full Control' : user.role === 'manager' ? 'Manager — Dashboard Access' : user.role === 'admin' ? 'Administrator + Vendor' : 'Customer'], ['User ID', user.id],
       ['Joined date', user.joinedAt], ['Last login', user.lastLogin], ['Last active', user.lastActive],
       ['Login method', user.lastLoginMethod], ['Total logins', user.loginCount || events.length],
       ['Last device', user.lastDevice], ['Last browser', user.lastBrowser], ['Platform', user.lastPlatform],
@@ -125,7 +122,7 @@
     if (!modal) { modal = document.createElement('div'); modal.id='seUserDetailsModal'; modal.className='se-admin-modal'; document.body.appendChild(modal); }
     modal.innerHTML = `<div class="se-admin-modal-card">
       <div class="se-admin-modal-head"><div><small>Customer intelligence</small><h2>${escapeHtml(user.name || 'Customer')}</h2></div><button type="button" class="se-admin-modal-close" aria-label="Close">&times;</button></div>
-      <div class="se-admin-summary-grid"><article><span>Total Logins</span><strong>${Number(user.loginCount || events.length || 0).toLocaleString('en-IN')}</strong></article><article><span>Orders</span><strong>${orderList.length}</strong></article><article><span>Total Spend</span><strong>${money(spend)}</strong></article><article><span>Role</span><strong>${escapeHtml(user.role === 'admin' ? 'Admin' : 'User')}</strong></article></div>
+      <div class="se-admin-summary-grid"><article><span>Total Logins</span><strong>${Number(user.loginCount || events.length || 0).toLocaleString('en-IN')}</strong></article><article><span>Orders</span><strong>${orderList.length}</strong></article><article><span>Total Spend</span><strong>${money(spend)}</strong></article><article><span>Role</span><strong>${escapeHtml(user.role === 'owner' ? 'Owner' : user.role === 'manager' ? 'Manager' : user.role === 'admin' ? 'Admin' : 'User')}</strong></article></div>
       <div class="se-admin-detail-grid">${rows.map(([label,value])=>`<div><span>${escapeHtml(label)}</span><strong>${escapeHtml(formatValue(value))}</strong></div>`).join('')}</div>
       <div class="se-login-history"><div class="se-history-title"><h3>Recent Login History</h3><span>${events.length} record${events.length===1?'':'s'}</span></div>
       ${events.length ? `<div class="se-history-list">${events.slice(0,20).map(e=>`<article><div><strong>${escapeHtml(e.loginAt)}</strong><small>${escapeHtml(e.method || 'Login')}</small></div><div><span>${escapeHtml(e.device || 'Unknown')}</span><small>${escapeHtml(e.browser || '')} · ${escapeHtml(e.platform || '')}</small></div><div><span>${escapeHtml(e.timezone || '')}</span><small>${escapeHtml(e.screen || '')}</small></div></article>`).join('')}</div>` : '<div class="empty-box"><p>No login history recorded yet.</p></div>'}
@@ -148,7 +145,7 @@
   function renderLoginHistory(){
     const body=document.getElementById('adminLoginHistoryTable'); if(!body) return;
     const events=loginAudit();
-    body.innerHTML=events.length?events.slice(0,100).map(e=>`<tr><td><strong>${escapeHtml(e.name||'User')}</strong><br><small>${escapeHtml(e.phone||e.email||'')}</small></td><td><span class="admin-status ${e.role==='admin'?'confirmed':'active'}">${escapeHtml(e.role==='admin'?'Admin':'User')}</span></td><td><strong>${escapeHtml(e.loginAt||'')}</strong></td><td>${escapeHtml(e.method||'')}</td><td>${escapeHtml(e.device||'')}<br><small>${escapeHtml(e.screen||'')}</small></td><td>${escapeHtml(e.browser||'')}<br><small>${escapeHtml(e.platform||'')}</small></td><td>${escapeHtml(e.timezone||'')}</td></tr>`).join(''):'<tr><td colspan="7"><div class="empty-box"><i class="fas fa-clock-rotate-left"></i><h2>No login records yet</h2><p>Successful logins will be listed here automatically.</p></div></td></tr>';
+    body.innerHTML=events.length?events.slice(0,100).map(e=>`<tr><td><strong>${escapeHtml(e.name||'User')}</strong><br><small>${escapeHtml(e.phone||e.email||'')}</small></td><td><span class="admin-status ${['owner','manager','admin'].includes(e.role)?'confirmed':'active'}">${escapeHtml(e.role==='owner'?'Owner':e.role==='manager'?'Manager':e.role==='admin'?'Admin':'User')}</span></td><td><strong>${escapeHtml(e.loginAt||'')}</strong></td><td>${escapeHtml(e.method||'')}</td><td>${escapeHtml(e.device||'')}<br><small>${escapeHtml(e.screen||'')}</small></td><td>${escapeHtml(e.browser||'')}<br><small>${escapeHtml(e.platform||'')}</small></td><td>${escapeHtml(e.timezone||'')}</td></tr>`).join(''):'<tr><td colspan="7"><div class="empty-box"><i class="fas fa-clock-rotate-left"></i><h2>No login records yet</h2><p>Successful logins will be listed here automatically.</p></div></td></tr>';
   }
 
   function addAuditStyles(){

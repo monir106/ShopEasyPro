@@ -1,0 +1,35 @@
+/* ShopEasy Pro V5.8.14 — stable profile + brand correction */
+/* Brand: full emblem, never crop */
+.logo .se-brand-logo{display:inline-flex!important;align-items:center!important;gap:9px!important;text-decoration:none!important;white-space:nowrap!important;overflow:visible!important}
+.logo .se-brand-logo img{width:46px!important;height:46px!important;flex:0 0 46px!important;object-fit:contain!important;object-position:center!important;border-radius:13px!important;background:#020817!important;padding:3px!important;box-sizing:border-box!important;box-shadow:0 7px 18px rgba(15,23,42,.18)!important}
+.logo .se-brand-name{display:inline-flex!important;align-items:baseline!important;font-size:22px!important;line-height:1!important;letter-spacing:-1px!important;font-weight:800!important;color:#07152e!important}
+.logo .se-brand-name b{color:#07152e!important}.logo .se-brand-name strong{color:#f59e0b!important}.logo .se-brand-name em{font-style:normal!important;font-size:9px!important;letter-spacing:0!important;margin-left:5px!important;padding:4px 7px!important;border-radius:999px!important;background:linear-gradient(135deg,#0b5bd3,#7c3aed)!important;color:#fff!important}
+
+/* Profile: back to a normal premium 2-column account page */
+.advanced-profile-page{padding-left:24px!important;padding-right:24px!important}
+.advanced-profile-layout{display:grid!important;grid-template-columns:255px minmax(0,1fr)!important;gap:22px!important;align-items:start!important;width:min(1180px,100%)!important;max-width:1180px!important;margin:22px auto 0!important}
+.advanced-profile-sidebar{display:block!important;position:sticky!important;top:18px!important;align-self:start!important;width:100%!important;height:auto!important;min-height:0!important;padding:22px 18px!important;text-align:center!important;border-radius:22px!important;overflow:hidden!important;background:var(--surface,#fff)!important;border:1px solid var(--border,#ece8f5)!important;box-shadow:0 12px 32px rgba(38,45,72,.08)!important}
+.advanced-profile-sidebar:after{display:none!important}
+.avatar-editor{width:84px!important;margin:0 auto!important}.profile-photo-wrap{width:84px!important;height:84px!important;font-size:30px!important;border-width:4px!important}.avatar-editor label{width:31px!important;height:31px!important;font-size:12px!important}
+.advanced-profile-sidebar h2{margin:12px 0 2px!important;font-size:18px!important;line-height:1.25!important}.advanced-profile-sidebar>p{margin:0!important;font-size:12px!important;color:var(--text-light,#777)!important}.verified-chip{margin:10px 0 15px!important;padding:6px 10px!important;font-size:10px!important}
+.profile-side-links{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;width:100%!important;text-align:left!important}
+.profile-side-links a,.profile-side-links button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-width:0!important;width:100%!important;padding:10px 9px!important;border-radius:10px!important;font-size:10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.profile-side-links a:first-child{grid-column:1/-1!important}.profile-side-links button{grid-column:1/-1!important;justify-content:center!important;margin-top:1px!important}
+.advanced-profile-content{width:100%!important;min-width:0!important}.profile-summary-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:0 0 16px!important}.profile-summary-cards>div{min-height:92px!important;padding:16px!important;border-radius:16px!important}.profile-form-card{padding:24px!important;margin-bottom:16px!important;border-radius:20px!important}.profile-form-grid{gap:15px!important}.profile-form-grid textarea{min-height:96px!important;resize:vertical!important}.profile-save-bar{margin-bottom:8px!important}
+.profile-cover{width:min(1180px,100%)!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+.profile-help-zone,.se-profile-install-panel{width:min(1180px,calc(100% - 48px))!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+
+/* App panel: no white/cropped icon box */
+.se-profile-install-panel img{width:64px!important;height:64px!important;object-fit:contain!important;object-position:center!important;border-radius:15px!important;background:#020817!important;border:1px solid rgba(255,255,255,.18)!important;padding:4px!important;box-sizing:border-box!important}
+
+@media(max-width:980px){
+ .logo .se-brand-logo img{width:42px!important;height:42px!important;flex-basis:42px!important}.logo .se-brand-name{font-size:19px!important}
+ .advanced-profile-layout{grid-template-columns:1fr!important;width:min(100%,760px)!important}.advanced-profile-sidebar{position:static!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;text-align:left!important;gap:12px 16px!important}.avatar-editor{grid-row:1/4!important;margin:0!important}.verified-chip{justify-self:start!important}.profile-side-links{grid-column:1/-1!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}.profile-side-links a:first-child,.profile-side-links button{grid-column:auto!important}.profile-side-links button{justify-content:flex-start!important}.profile-summary-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:680px){
+ .advanced-profile-page{padding-left:12px!important;padding-right:12px!important}.profile-cover{border-radius:20px!important}.advanced-profile-layout{width:100%!important}.advanced-profile-sidebar{grid-template-columns:auto 1fr!important;padding:16px!important}.avatar-editor{width:66px!important}.profile-photo-wrap{width:66px!important;height:66px!important;font-size:24px!important}.profile-side-links{grid-template-columns:1fr 1fr!important}.profile-side-links a:first-child,.profile-side-links button{grid-column:1/-1!important}.profile-summary-cards{grid-template-columns:1fr!important}.profile-form-card{padding:18px!important}.profile-help-zone,.se-profile-install-panel{width:calc(100% - 24px)!important}.logo .se-brand-logo{gap:6px!important}.logo .se-brand-logo img{width:36px!important;height:36px!important;flex-basis:36px!important;border-radius:10px!important}.logo .se-brand-name{font-size:16px!important}.logo .se-brand-name em{font-size:7px!important;padding:3px 5px!important;margin-left:3px!important}
+}
+/* V5.8.15 header icon correction: large readable S, never cropped */
+.logo .se-brand-logo img{width:42px!important;height:42px!important;flex:0 0 42px!important;padding:0!important;object-fit:contain!important;border-radius:11px!important;background:transparent!important;box-shadow:0 5px 14px rgba(15,23,42,.14)!important}
+.se-profile-install-panel img{padding:0!important;object-fit:contain!important;background:transparent!important}
+@media(max-width:680px){.logo .se-brand-logo img{width:34px!important;height:34px!important;flex-basis:34px!important}}

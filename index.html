@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ShopEasy Pro</title>
@@ -8,11 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
-</head>
+  <link rel="stylesheet" href="style.css?v=5.8.12">
+<link rel="stylesheet" href="v57-polish.css?v=5.7.0">
+<link rel="stylesheet" href="v573-fixes.css?v=5.7.4">
+<link rel="stylesheet" href="v577-home-look.css?v=5.7.7">
+  <link rel="stylesheet" href="v578-premium-ui.css?v=5.7.8"><link rel="stylesheet" href="v58-premium-cards.css?v=5.8.0">
+<link rel="stylesheet" href="v582-help.css?v=5.8.2"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b5bd3"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="pwa-install.css?v=5.8.6"><link rel="stylesheet" href="v5813-final-fix.css?v=5.8.13"><link rel="stylesheet" href="v5814-stable.css?v=5.8.15"></head>
 <body>
   <header>
-    <div class="logo"><a href="index.html"><h2>ShopEasy</h2></a></div>
+    <div class="logo"><a href="index.html" class="se-brand-logo" aria-label="ShopEasy Pro Home"><img src="icons/shopeasy-header-icon.png" alt=""><span class="se-brand-name"><b>Shop</b><strong>Easy</strong><em>Pro</em></span></a></div>
     <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     <div class="search se-smart-search">
       <input type="text" placeholder="Search products..." id="search" autocomplete="off" aria-expanded="false" aria-controls="searchSuggestions">
@@ -80,12 +86,12 @@
     <section class="category" id="categories">
       <h2>Shop By Category</h2>
       <div class="category-grid">
-        <div class="cat" data-category="Mobiles"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="Mobiles"><p>Mobiles</p></div>
-        <div class="cat" data-category="Laptop"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80" alt="Laptops"><p>Laptops</p></div>
-        <div class="cat" data-category="Fashion"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=500&q=80" alt="Fashion"><p>Fashion</p></div>
-        <div class="cat" data-category="Beauty"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" alt="Beauty"><p>Beauty</p></div>
-        <div class="cat" data-category="Electronics"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=80" alt="Electronics"><p>Electronics</p></div>
-        <div class="cat" data-category="All"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=500&q=80" alt="All products"><p>All Products</p></div>
+        <div class="cat" data-category="Mobiles"><div class="cat-media"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="Mobiles" loading="lazy"></div><div class="cat-copy"><span>Top picks</span><p>Mobiles</p><i class="fas fa-arrow-right"></i></div></div>
+        <div class="cat" data-category="Laptop"><div class="cat-media"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80" alt="Laptops" loading="lazy"></div><div class="cat-copy"><span>Work & play</span><p>Laptops</p><i class="fas fa-arrow-right"></i></div></div>
+        <div class="cat" data-category="Fashion"><div class="cat-media"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=500&q=80" alt="Fashion" loading="lazy"></div><div class="cat-copy"><span>New styles</span><p>Fashion</p><i class="fas fa-arrow-right"></i></div></div>
+        <div class="cat" data-category="Beauty"><div class="cat-media"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" alt="Beauty" loading="lazy"></div><div class="cat-copy"><span>Trending</span><p>Beauty</p><i class="fas fa-arrow-right"></i></div></div>
+        <div class="cat" data-category="Electronics"><div class="cat-media"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=80" alt="Electronics" loading="lazy"></div><div class="cat-copy"><span>Smart tech</span><p>Electronics</p><i class="fas fa-arrow-right"></i></div></div>
+        <div class="cat" data-category="All"><div class="cat-media"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=500&q=80" alt="All products" loading="lazy"></div><div class="cat-copy"><span>Browse everything</span><p>All Products</p><i class="fas fa-arrow-right"></i></div></div>
       </div>
     </section>
 
@@ -111,7 +117,7 @@
       <div id="bestSellerProducts" class="showcase-grid"></div>
     </section>
 
-    <section class="products showcase-section" id="new-arrivals">
+    <section class="products showcase-section homepage-secondary" id="new-arrivals">
       <div class="title"><div><h2>🆕 New Arrivals</h2><p>Fresh additions to upgrade your shopping list.</p></div><a href="#featured">View All</a></div>
       <div id="newArrivalProducts" class="showcase-grid"></div>
     </section>
@@ -132,8 +138,15 @@
     </section>
 
     <section class="big-offer" id="offers">
-      <div class="offer-left"><h1>BIG FESTIVAL SALE</h1><h2>Up To 80% OFF</h2><p>Limited-time deals on top brands.</p><button type="button" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Shop Now</button></div>
-      <div class="offer-right"><img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=1000&q=85" alt="Festival sale" onerror="this.src='https://placehold.co/900x600/ec4899/ffffff?text=FESTIVAL+SALE'"></div>
+      <div class="festival-content">
+        <span class="festival-eyebrow"><i class="fas fa-sparkles"></i> Limited Time Event</span>
+        <h1>Big Festival Sale</h1>
+        <h2>Up To <strong>80% OFF</strong></h2>
+        <p>Save more on mobiles, electronics, fashion and everyday essentials.</p>
+        <div class="festival-perks"><span><i class="fas fa-bolt"></i> Flash Deals</span><span><i class="fas fa-truck-fast"></i> Fast Delivery</span><span><i class="fas fa-tags"></i> Extra Savings</span></div>
+        <div class="festival-actions"><button type="button" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Shop Deals <i class="fas fa-arrow-right"></i></button><a href="#flash-sale">View Flash Sale</a></div>
+      </div>
+      <div class="festival-visual"><img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=1000&q=85" alt="Festival sale" loading="lazy" onerror="this.src='https://placehold.co/900x600/ec4899/ffffff?text=FESTIVAL+SALE'"><div class="festival-badge"><b>80%</b><span>MAX OFF</span></div></div>
     </section>
 
     <section class="brands-section" id="brands">
@@ -151,15 +164,24 @@
     <section class="reviews-section" id="reviews">
       <div class="title"><div><h2>What Customers Say</h2><p>Real experiences from happy ShopEasy shoppers.</p></div></div>
       <div class="review-grid">
-        <article class="review-card"><div class="review-stars">★★★★★</div><p>“Product quality bahut achhi thi aur delivery expected time se pehle ho gayi.”</p><div class="review-user"><span>RK</span><div><strong>Rahul Kumar</strong><small>Verified Buyer</small></div></div></article>
-        <article class="review-card"><div class="review-stars">★★★★★</div><p>“Mobile par website fast chalti hai. Cart aur wishlist use karna bahut easy hai.”</p><div class="review-user"><span>PS</span><div><strong>Priya Sharma</strong><small>Verified Buyer</small></div></div></article>
-        <article class="review-card"><div class="review-stars">★★★★☆</div><p>“Deals aur product selection dono impressive hain. Shopping experience premium laga.”</p><div class="review-user"><span>AM</span><div><strong>Aman Mehta</strong><small>Verified Buyer</small></div></div></article>
+        <article class="review-card"><div class="review-stars">★★★★★</div><p>“Product quality was excellent and delivery arrived earlier than expected.”</p><div class="review-user"><span>RK</span><div><strong>Rahul Kumar</strong><small>Verified Buyer</small></div></div></article>
+        <article class="review-card"><div class="review-stars">★★★★★</div><p>“The website is fast on mobile, and the cart and wishlist are very easy to use.”</p><div class="review-user"><span>PS</span><div><strong>Priya Sharma</strong><small>Verified Buyer</small></div></div></article>
+        <article class="review-card"><div class="review-stars">★★★★☆</div><p>“The deals and product selection are impressive. The shopping experience feels premium.”</p><div class="review-user"><span>AM</span><div><strong>Aman Mehta</strong><small>Verified Buyer</small></div></div></article>
       </div>
     </section>
 
-    <section class="newsletter">
-      <h2>Subscribe Newsletter</h2><p>Get the latest offers directly in your inbox.</p>
-      <div class="newsletter-box"><input type="email" placeholder="Enter your email"><button type="button" onclick="showNotification('Thank you for subscribing!')">Subscribe</button></div>
+    <section class="newsletter se578-newsletter">
+      <div class="se578-newsletter-copy">
+        <span class="se578-eyebrow"><i class="fas fa-envelope-open-text"></i> MEMBER UPDATES</span>
+        <h2>Deals worth opening your inbox for.</h2>
+        <p>Get early access to limited offers, new arrivals and members-only shopping drops.</p>
+        <div class="se578-newsletter-points"><span><i class="fas fa-bolt"></i> Early deals</span><span><i class="fas fa-gift"></i> Member offers</span><span><i class="fas fa-ban"></i> No spam</span></div>
+      </div>
+      <div class="se578-newsletter-form">
+        <label for="newsletterEmail">Your email address</label>
+        <div class="newsletter-box"><i class="fas fa-envelope"></i><input id="newsletterEmail" type="email" placeholder="you@example.com"><button type="button" onclick="showNotification('Thanks! You are subscribed to ShopEasy updates.')">Subscribe Now <i class="fas fa-arrow-right"></i></button></div>
+        <small>By subscribing, you agree to receive promotional updates from ShopEasy.</small>
+      </div>
     </section>
   </main>
 
@@ -167,14 +189,18 @@
     <div class="footer-grid">
       <div><h2>ShopEasy</h2><p>India's modern shopping website.</p></div>
       <div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#featured">Products</a></li><li><a href="#offers">Offers</a></li><li><a href="profile.html">Profile</a></li></ul></div>
-      <div><h3>Customer Care</h3><ul><li><a href="#">Help Centre</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Return Policy</a></li></ul></div>
+      <div><h3>Customer Care</h3><ul><li><a href="help.html">Help Centre</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Return Policy</a></li></ul></div>
       <div><h3>Follow Us</h3><div class="social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
     </div>
     <div class="copyright"><p>© 2026 ShopEasy. All Rights Reserved. | Designed &amp; Developed with ❤️ by Mohit Kumar</p></div>
   </footer>
 
   <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="supabase-client.js"></script><script src="user-scope-v588.js?v=5.8.8"></script><script src="cloud-state.js?v=5.8.8"></script><script src="cloud-auth.js"></script><script src="app.js?v=5.8.11"></script><script src="catalog-480.js?v=5.7.2"></script><script src="cloud-products.js?v=5.7.1"></script>
   <script src="premium-v43.js"></script>
-</body>
+<script src="premium-effects.js?v=5.5.0"></script>
+<script src="v55-features.js?v=5.5.0"></script><script src="v56-premium.js?v=5.7.2"></script>
+<script src="v57-commerce.js?v=5.7.0"></script>
+<script src="v573-fixes.js?v=5.7.4"></script>
+<script src="pwa-install.js?v=5.8.6"></script></body>
 </html>

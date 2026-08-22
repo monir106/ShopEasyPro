@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 
     <meta charset="UTF-8">
 
@@ -35,9 +37,13 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     >
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5.8.12">
 
-</head>
+<link rel="stylesheet" href="dashboard-v563.css?v=5.6.4">
+<link rel="stylesheet" href="v57-polish.css?v=5.7.0">
+<link rel="stylesheet" href="v573-fixes.css?v=5.7.4">
+<link rel="stylesheet" href="v578-premium-ui.css?v=5.7.8"><link rel="stylesheet" href="v58-premium-cards.css?v=5.8.0">
+<link rel="stylesheet" href="v582-help.css?v=5.8.2"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b5bd3"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="pwa-install.css?v=5.8.6"><link rel="stylesheet" href="v5813-final-fix.css?v=5.8.13"><link rel="stylesheet" href="v5814-stable.css?v=5.8.15"></head>
 
 <body class="admin-body">
 
@@ -47,15 +53,7 @@
 
     <header>
 
-        <div class="logo">
-
-            <a href="index.html">
-
-                <h2>ShopEasy</h2>
-
-            </a>
-
-        </div>
+        <div class="logo"><a href="index.html" class="se-brand-logo" aria-label="ShopEasy Pro Home"><img src="icons/shopeasy-header-icon.png" alt=""><span class="se-brand-name"><b>Shop</b><strong>Easy</strong><em>Pro</em></span></a></div>
 
         <div class="search">
 
@@ -1212,7 +1210,7 @@
 
                             <tbody id="adminProductsTable">
 
-                                <!-- Product data JavaScript se load hoga -->
+                                <!-- Product data loads automatically -->
 
                             </tbody>
 
@@ -1339,7 +1337,7 @@
 
                             <tbody id="adminOrdersTable">
 
-                                <!-- Orders JavaScript se load honge -->
+                                <!-- Orders load automatically -->
 
                             </tbody>
 
@@ -1441,7 +1439,7 @@
 
                             <tbody id="adminUsersTable">
 
-                                <!-- Customers JavaScript se load honge -->
+                                <!-- Customers load automatically -->
 
                             </tbody>
 
@@ -1561,7 +1559,7 @@
 
                             <tbody id="adminVendorsTable">
 
-                                <!-- Vendors JavaScript se load honge -->
+                                <!-- Vendors load automatically -->
 
                             </tbody>
 
@@ -1737,7 +1735,7 @@
                             class="admin-category-list"
                         >
 
-                            <!-- Categories JavaScript se load hongi -->
+                            <!-- Categories load automatically -->
 
                         </div>
 
@@ -1892,6 +1890,43 @@
                                         rows="4"
                                     >Hathras, Uttar Pradesh, India</textarea>
 
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <article class="admin-panel admin-help-settings">
+
+                            <div class="admin-panel-heading">
+
+                                <div>
+
+                                    <h3>Customer Help Centre</h3>
+
+                                    <p>Edit the support information shown to customers.</p>
+
+                                </div>
+
+                                <i class="fas fa-headset"></i>
+
+                            </div>
+
+                            <div class="admin-form-grid">
+
+                                <div class="admin-form-group">
+                                    <label for="adminSupportWhatsapp">WhatsApp Number</label>
+                                    <input type="tel" id="adminSupportWhatsapp" value="9876543210" maxlength="15" placeholder="e.g. 9876543210">
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="adminSupportHours">Support Hours</label>
+                                    <input type="text" id="adminSupportHours" value="9:00 AM - 7:00 PM, Monday - Saturday" placeholder="e.g. 9:00 AM - 7:00 PM">
+                                </div>
+
+                                <div class="admin-form-group full-width">
+                                    <label for="adminSupportMessage">Help Centre Message</label>
+                                    <textarea id="adminSupportMessage" rows="3" maxlength="240" placeholder="Message customers will see on the Help Centre page.">Need help with an order, payment, return or product? Our support team is ready to assist you.</textarea>
                                 </div>
 
                             </div>
@@ -2345,7 +2380,7 @@
          FOOTER
     ====================================== -->
 
-    <footer><div class="footer-developer"><div class="footer-developer-icon"><i class="fas fa-code"></i></div><div><h3>About Developer</h3><p><strong>Mohit Kumar</strong> is a BCA student and web developer who created ShopEasy as a modern, responsive ecommerce project.</p><div class="footer-developer-links"><a href="mailto:mohitkumar6396105@gmail.com"><i class="fas fa-envelope"></i> mohitkumar6396105@gmail.com</a><a href="https://github.com/monir106" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/monir106</a><a href="about.html"><i class="fas fa-user-code"></i> View Full Profile</a></div></div></div>
+    <footer><div class="footer-developer"><div class="footer-developer-icon"><i class="fas fa-code"></i></div><div><h3>About Developer</h3><p><strong>Mohit Kumar</strong> is a BCA student and web developer who created ShopEasy as a modern, responsive ecommerce project.</p><div class="footer-developer-links"><a href="mailto:mohitkumar6396105@gmail.com"><i class="fas fa-envelope"></i> mohitkumar6396105@gmail.com</a><a href="https://github.com/monir106" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/monir106</a><a href="about.html"><i class="fas fa-user-code"></i> View Full Profile</a><a href="supabase-setup.html"><i class="fas fa-database"></i> Supabase Setup</a></div></div></div>
 
         <div class="footer-grid">
 
@@ -2461,7 +2496,7 @@
 
     </footer>
 
-    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="supabase-client.js"></script><script src="user-scope-v588.js?v=5.8.8"></script><script src="cloud-state.js?v=5.8.8"></script><script src="cloud-auth.js"></script><script src="app.js?v=5.8.8"></script><script src="catalog-480.js?v=5.7.2"></script><script src="cloud-products.js?v=5.7.1"></script>
 
     <script>
 
@@ -2701,6 +2736,10 @@ function openAdminSection(id){
     document
     .querySelector(`[data-section="${id}"]`)
     .classList.add("active");
+
+    if(id === "adminOrders" && typeof window.markAdminOrdersSeen === "function") {
+        window.markAdminOrdersSeen();
+    }
 
     window.scrollTo({
 
@@ -2956,7 +2995,7 @@ function renderFilteredAdminProducts(products) {
                         <h2>No products found</h2>
 
                         <p>
-                            Search ya filter change karke dekhein.
+                            Try changing the search or filters.
                         </p>
 
                     </div>
@@ -4065,6 +4104,12 @@ function getAdminSettingsData() {
             .value
             .trim(),
 
+        supportWhatsapp: document.getElementById("adminSupportWhatsapp")?.value.trim() || "",
+
+        supportHours: document.getElementById("adminSupportHours")?.value.trim() || "",
+
+        supportMessage: document.getElementById("adminSupportMessage")?.value.trim() || "",
+
         minimumOrder: Number(
             document.getElementById(
                 "adminMinimumOrder"
@@ -4177,7 +4222,7 @@ if (adminSettingsForm) {
             );
 
             showNotification(
-                "Admin settings successfully save ho gayi."
+                "Admin settings saved successfully."
             );
 
         }
@@ -4222,6 +4267,15 @@ function loadAdminSettings() {
         "adminWebsiteAddress"
     ).value =
         settings.websiteAddress;
+
+    const supportWhatsapp = document.getElementById("adminSupportWhatsapp");
+    if (supportWhatsapp) supportWhatsapp.value = settings.supportWhatsapp || settings.websitePhone || "9876543210";
+
+    const supportHours = document.getElementById("adminSupportHours");
+    if (supportHours) supportHours.value = settings.supportHours || "9:00 AM - 7:00 PM, Monday - Saturday";
+
+    const supportMessage = document.getElementById("adminSupportMessage");
+    if (supportMessage) supportMessage.value = settings.supportMessage || "Need help with an order, payment, return or product? Our support team is ready to assist you.";
 
     document.getElementById(
         "adminMinimumOrder"
@@ -4299,7 +4353,7 @@ function loadAdminSettings() {
 function resetAdminSettings() {
 
     const confirmed = confirm(
-        "Kya aap admin settings reset karna chahte hain?"
+        "Reset all admin settings to their default values?"
     );
 
     if (!confirmed) {
@@ -4325,6 +4379,10 @@ function resetAdminSettings() {
         "adminWebsitePhone"
     ).value =
         "9876543210";
+
+    document.getElementById("adminSupportWhatsapp").value = "9876543210";
+    document.getElementById("adminSupportHours").value = "9:00 AM - 7:00 PM, Monday - Saturday";
+    document.getElementById("adminSupportMessage").value = "Need help with an order, payment, return or product? Our support team is ready to assist you.";
 
     document.getElementById(
         "adminWebsiteAddress"
@@ -4352,7 +4410,7 @@ function resetAdminSettings() {
     ).value = 1000;
 
     showNotification(
-        "Admin settings reset ho gayi."
+        "Admin settings reset successfully."
     );
 
 }
@@ -4511,7 +4569,13 @@ document.addEventListener(
 
     </script>
 
-    <script src="admin-sync.js"></script>
-</body>
+    <script src="admin-sync.js?v=5.8.11"></script><script src="staff-management-v5811.js?v=5.8.12"></script><script src="admin-cloud-orders-v588.js?v=5.8.8"></script>
+    <script src="admin-cloud-products.js?v=5.7.1"></script>
+<script src="premium-effects.js?v=5.5.0"></script>
+<script src="v55-features.js?v=5.5.0"></script><script src="v56-premium.js?v=5.7.4"></script>
+<script src="dashboard-friendly.js?v=5.6.1"></script>
+<script src="v57-commerce.js?v=5.7.0"></script>
+<script src="v573-fixes.js?v=5.7.4"></script>
+<script src="pwa-install.js?v=5.8.6"></script></body>
 
 </html>

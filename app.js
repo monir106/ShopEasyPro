@@ -82,7 +82,7 @@
     let currentUser = null;
     try { currentUser = JSON.parse(localStorage.getItem('currentUser')); } catch (error) {}
 
-    if ((page === 'admin.html' || page === 'vendor.html') && currentUser?.role !== 'admin') {
+    if ((page === 'admin.html' || page === 'vendor.html') && !['owner','manager','admin'].includes(currentUser?.role)) {
         document.documentElement.style.visibility = 'hidden';
         sessionStorage.setItem('shopEasyAccessMessage', 'This dashboard is available only to the authorised administrator.');
         window.location.replace('login.html?access=restricted');
@@ -93,7 +93,7 @@
 // PRODUCT DATA
 // ==========================================
 
-const products = [
+let products = [
     {
         id: 1,
         name: "Apple iPhone 15",
@@ -342,7 +342,7 @@ function displayProducts(productData) {
 
                     <button
                         class="wishlist-icon"
-                        onclick="addWishlist(${product.id})"
+                        onclick='addWishlist("${product.id}")'
                         aria-label="Add ${product.name} to wishlist"
                     >
 
@@ -391,7 +391,7 @@ function displayProducts(productData) {
 
                     </div>
 
-                    <button onclick="addCart(${product.id})">
+                    <button onclick='addCart("${product.id}")'>
 
                         <i class="fas fa-shopping-cart"></i>
 
@@ -592,7 +592,7 @@ function scrollToProducts() {
 function addCart(productId) {
 
     const product = products.find(
-        item => item.id === productId
+        item => String(item.id) === String(productId)
     );
 
     if (!product) {
@@ -600,7 +600,7 @@ function addCart(productId) {
     }
 
     const existingProduct = cart.find(
-        item => item.id === productId
+        item => String(item.id) === String(productId)
     );
 
     if (existingProduct) {
@@ -667,14 +667,14 @@ function updateCartCount() {
 function increaseQuantity(productId) {
 
     const item = cart.find(
-        product => product.id === productId
+        product => String(product.id) === String(productId)
     );
 
     if (!item) {
         return;
     }
 
-    item.quantity += 1;
+    item.quantity = Number(item.quantity || 0) + 1;
 
     saveCart();
 
@@ -684,7 +684,7 @@ function increaseQuantity(productId) {
 function decreaseQuantity(productId) {
 
     const item = cart.find(
-        product => product.id === productId
+        product => String(product.id) === String(productId)
     );
 
     if (!item) {
@@ -693,12 +693,12 @@ function decreaseQuantity(productId) {
 
     if (item.quantity > 1) {
 
-        item.quantity -= 1;
+        item.quantity = Number(item.quantity || 1) - 1;
 
     } else {
 
         cart = cart.filter(
-            product => product.id !== productId
+            product => String(product.id) !== String(productId)
         );
 
     }
@@ -711,7 +711,7 @@ function decreaseQuantity(productId) {
 function removeCartItem(productId) {
 
     cart = cart.filter(
-        item => item.id !== productId
+        item => String(item.id) !== String(productId)
     );
 
     saveCart();
@@ -773,7 +773,7 @@ function renderCart() {
                 <h2>Your cart is empty</h2>
 
                 <p>
-                    Products add karne ke baad yahan show honge.
+                    Products you add will appear here.
                 </p>
 
                 <a href="index.html">
@@ -825,7 +825,7 @@ function renderCart() {
                 <div class="quantity-box">
 
                     <button
-                        onclick="decreaseQuantity(${item.id})"
+                        onclick='decreaseQuantity(${JSON.stringify(String(item.id))})'
                     >
                         −
                     </button>
@@ -835,7 +835,7 @@ function renderCart() {
                     </span>
 
                     <button
-                        onclick="increaseQuantity(${item.id})"
+                        onclick='increaseQuantity(${JSON.stringify(String(item.id))})'
                     >
                         +
                     </button>
@@ -850,7 +850,7 @@ function renderCart() {
 
                     <button
                         class="remove-btn"
-                        onclick="removeCartItem(${item.id})"
+                        onclick='removeCartItem(${JSON.stringify(String(item.id))})'
                     >
 
                         <i class="fas fa-trash"></i>
@@ -908,8 +908,8 @@ function proceedCheckout() {
 
 function getProductFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const id = Number(params.get("id"));
-    return products.find(item => item.id === id) || products[0];
+    const id = String(params.get("id") || "");
+    return products.find(item => String(item.id) === id) || null;
 }
 
 function renderProductDetails() {
@@ -917,6 +917,10 @@ function renderProductDetails() {
     if (!container) return;
 
     const product = getProductFromUrl();
+    if (!product) {
+      container.innerHTML = `<div class="empty-box product-loading-box"><i class="fas fa-spinner fa-spin"></i><h2>Loading product...</h2><p>Please wait while the product details are fetched.</p></div>`;
+      return;
+    }
     const discount = calculateDiscount(product.price, product.oldPrice);
 
     container.innerHTML = `
@@ -926,9 +930,7 @@ function renderProductDetails() {
           <img id="detailImage" src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co/800x700/ede9fe/6d28d9?text=ShopEasy+Product'">
         </div>
         <div class="detail-thumbs">
-          <button class="active" type="button"><img src="${product.image}" alt="${product.name}"></button>
-          <button type="button"><img src="${product.image}&sat=-25" alt="${product.name}"></button>
-          <button type="button"><img src="${product.image}&con=15" alt="${product.name}"></button>
+          ${(product.images && product.images.length ? product.images : [product.image]).map((image, index) => `<button class="${index === 0 ? 'active' : ''}" type="button"><img src="${image}" alt="${product.name}"></button>`).join('')}
         </div>
       </div>
       <div class="detail-content">
@@ -936,7 +938,7 @@ function renderProductDetails() {
         <h1>${product.name}</h1>
         <div class="rating">${createStars(product.rating)} <span>${product.rating}.0 rating</span></div>
         <div class="detail-price"><strong>${formatPrice(product.price)}</strong><del>${formatPrice(product.oldPrice)}</del><span>${discount}% off</span></div>
-        <p class="detail-description">Premium quality ${product.name} with reliable performance, modern design and excellent value. This demo product is ready to add to cart or wishlist.</p>
+        <p class="detail-description">${product.description || `Premium quality ${product.name} with reliable performance, modern design and excellent value.`}</p>
         <ul class="detail-features">
           <li><i class="fas fa-check-circle"></i> Original quality product</li>
           <li><i class="fas fa-truck-fast"></i> Free delivery available</li>
@@ -945,8 +947,8 @@ function renderProductDetails() {
         </ul>
         <div class="detail-actions">
           <button class="primary-buy" type="button" onclick="addCart(${product.id}); setTimeout(()=>location.href='cart.html',500)"><i class="fas fa-bolt"></i> Buy Now</button>
-          <button type="button" onclick="addCart(${product.id})"><i class="fas fa-cart-shopping"></i> Add To Cart</button>
-          <button class="icon-action" type="button" onclick="addWishlist(${product.id})" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+          <button type="button" onclick='addCart("${product.id}")'><i class="fas fa-cart-shopping"></i> Add To Cart</button>
+          <button class="icon-action" type="button" onclick='addWishlist("${product.id}")' aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
         </div>
         <div class="delivery-check"><i class="fas fa-location-dot"></i><input id="pincodeInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN code"><button type="button" onclick="checkDelivery()">Check</button></div>
       </div>`;
@@ -960,6 +962,12 @@ function renderProductDetails() {
     renderRelatedProducts(product);
 }
 
+window.addEventListener('shopeasy:products-loaded', () => {
+    if (document.getElementById('productDetails')) {
+      renderProductDetails();
+    }
+});
+
 function checkDelivery() {
     const value = (document.getElementById('pincodeInput')?.value || '').trim();
     showNotification(/^\d{6}$/.test(value) ? 'Delivery is available at this PIN code.' : 'Please enter a valid 6-digit PIN code.');
@@ -972,7 +980,7 @@ function renderRelatedProducts(current) {
     box.innerHTML = related.map(p => `
       <article class="mini-product-card">
         <a href="product.html?id=${p.id}"><img src="${p.image}" alt="${p.name}"></a>
-        <div><p>${p.category}</p><h3><a href="product.html?id=${p.id}">${p.name}</a></h3><strong>${formatPrice(p.price)}</strong><button onclick="addCart(${p.id})">Add to Cart</button></div>
+        <div><p>${p.category}</p><h3><a href="product.html?id=${p.id}">${p.name}</a></h3><strong>${formatPrice(p.price)}</strong><button onclick='addCart("${p.id}")'>Add to Cart</button></div>
       </article>`).join('');
 }
 
@@ -1033,7 +1041,7 @@ function renderOrderSuccess() {
 function addWishlist(productId) {
 
     const product = products.find(
-        item => item.id === productId
+        item => String(item.id) === String(productId)
     );
 
     if (!product) {
@@ -1099,7 +1107,7 @@ function updateWishlistCount() {
 function removeWishlistItem(productId) {
 
     wishlist = wishlist.filter(
-        item => item.id !== productId
+        item => String(item.id) !== String(productId)
     );
 
     saveWishlist();
@@ -1116,7 +1124,7 @@ function moveToCart(productId) {
     addCart(productId);
 
     wishlist = wishlist.filter(
-        item => item.id !== productId
+        item => String(item.id) !== String(productId)
     );
 
     saveWishlist();
@@ -1278,7 +1286,7 @@ function renderTrendingProducts() {
 
                     <button
                         class="wishlist-icon"
-                        onclick="addWishlist(${product.id})"
+                        onclick='addWishlist("${product.id}")'
                     >
 
                         <i class="far fa-heart"></i>
@@ -1291,6 +1299,7 @@ function renderTrendingProducts() {
                         alt="${product.name}"
                         onerror="this.onerror=null;this.src='https://placehold.co/600x450/ede9fe/6d28d9?text=ShopEasy+Product'"
                     >
+                    </a>
 
                 </div>
 
@@ -1325,7 +1334,7 @@ function renderTrendingProducts() {
                     </div>
 
                     <button
-                        onclick="addCart(${product.id})"
+                        onclick='addCart("${product.id}")'
                     >
 
                         <i class="fas fa-shopping-cart"></i>
@@ -1571,6 +1580,11 @@ function connectRegisterForm() {
         return;
     }
 
+    // V5.8.5 premium pages use Supabase Auth, not the legacy localStorage credential flow.
+    if (registerForm.classList.contains("auth585-form")) {
+        return;
+    }
+
     registerForm.addEventListener(
         "submit",
         event => {
@@ -1732,6 +1746,11 @@ function connectLoginForm() {
         return;
     }
 
+    // V5.8.5 premium pages use Supabase Auth, not the legacy localStorage credential flow.
+    if (loginForm.classList.contains("auth585-form")) {
+        return;
+    }
+
     loginForm.addEventListener(
         "submit",
         event => {
@@ -1793,7 +1812,7 @@ function connectLoginForm() {
 
             setTimeout(() => {
 
-                window.location.href = matchedUser.role === "admin"
+                window.location.href = ['owner','manager','admin'].includes(matchedUser.role)
                     ? "admin.html"
                     : "profile.html";
 
@@ -2154,20 +2173,12 @@ function renderProfile() {
 // LOGOUT
 // ==========================================
 
-function logoutUser() {
-
+async function logoutUser() {
+    try { if (window.ShopEasyCloud?.client) await window.ShopEasyCloud.client.auth.signOut(); } catch (error) { console.warn('Sign out:', error); }
     localStorage.removeItem("currentUser");
-
-    showNotification(
-        "Aap successfully logout ho gaye."
-    );
-
-    setTimeout(() => {
-
-        window.location.href = "index.html";
-
-    }, 800);
-
+    window.dispatchEvent(new CustomEvent('shopeasy:user-changed'));
+    showNotification("You have been signed out successfully.");
+    setTimeout(() => { window.location.href = "index.html"; }, 500);
 }
 
 
@@ -2262,14 +2273,14 @@ function productCardMarkup(product) {
         <div class="mini-product-image">
           ${discount ? `<span>${discount}% OFF</span>` : ""}
           <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450/ede9fe/6d28d9?text=ShopEasy+Product'">
-          <button type="button" onclick="addWishlist(${product.id})" aria-label="Add ${product.name} to wishlist"><i class="far fa-heart"></i></button>
+          <button type="button" onclick='addWishlist("${product.id}")' aria-label="Add ${product.name} to wishlist"><i class="far fa-heart"></i></button>
         </div>
         <div class="mini-product-content">
           <small>${product.category}</small>
           <h3>${product.name}</h3>
           <div class="mini-rating">${createStars(product.rating)}</div>
           <div class="mini-price"><strong>${formatPrice(product.price)}</strong><del>${formatPrice(product.oldPrice)}</del></div>
-          <button type="button" class="mini-cart-btn" onclick="addCart(${product.id})"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+          <div class="mini-product-actions"><button type="button" class="mini-buy-btn" onclick='shopEasyBuyNow("${product.id}")'><i class="fas fa-bolt"></i> Buy Now</button><button type="button" class="mini-cart-btn" onclick='addCart("${product.id}")'><i class="fas fa-cart-plus"></i> Add to Cart</button></div>
         </div>
       </article>`;
 }
@@ -2416,7 +2427,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    verify.addEventListener('click', () => {
+    verify.addEventListener('click', async () => {
       const entered = inputs.map(input => input.value).join('');
       if (entered !== otp) { notify('Incorrect OTP. Enter the first 6 digits of your mobile number.'); return; }
       const number = mobile.value.replace(/\D/g, '');
@@ -2447,65 +2458,110 @@ document.addEventListener("DOMContentLoaded", () => {
 
       localStorage.setItem('shopEasyUsers', JSON.stringify(users));
       user = window.recordShopEasyLogin ? window.recordShopEasyLogin(user, 'Mobile OTP') : user;
+
+      verify.disabled = true;
+      const originalVerifyText = verify.querySelector('span')?.textContent || 'Verify & Login';
+      if (verify.querySelector('span')) verify.querySelector('span').textContent = 'Syncing account...';
+      const cloudResult = window.ShopEasyCloudAuth
+        ? await window.ShopEasyCloudAuth.loginWithDemoOtp(user)
+        : { ok: false, user };
+      if (cloudResult.ok && cloudResult.user) user = { ...user, ...cloudResult.user };
       localStorage.setItem('currentUser', JSON.stringify(user));
-      notify(isAdminMobile ? 'Administrator login successful.' : 'Mobile number verified. Login successful!');
-      setTimeout(() => location.href = isAdminMobile ? 'admin.html' : 'profile.html', 700);
+
+      const refreshedUsers = readJSON('shopEasyUsers', []);
+      const refreshedIndex = refreshedUsers.findIndex(item => item.phone === number);
+      if (refreshedIndex >= 0) refreshedUsers[refreshedIndex] = user; else refreshedUsers.push(user);
+      localStorage.setItem('shopEasyUsers', JSON.stringify(refreshedUsers));
+      verify.disabled = false;
+      if (verify.querySelector('span')) verify.querySelector('span').textContent = originalVerifyText;
+
+      if (cloudResult.ok) {
+        notify(isAdminMobile ? 'Administrator login successful. Account synced to Supabase.' : 'Login successful. Account synced to Supabase.');
+      } else {
+        notify(isAdminMobile ? 'Administrator login successful. Cloud sync is pending.' : 'Login successful. Cloud sync is pending.');
+      }
+      setTimeout(() => location.href = isAdminMobile ? 'admin.html' : 'profile.html', 900);
     });
   }
 
-  function initAdvancedProfile() {
+  async function initAdvancedProfile() {
     const form = document.getElementById('advancedProfileForm');
     if (!form) return;
-    const user = readJSON('currentUser', null);
+    let user = readJSON('currentUser', null);
+    const client = window.ShopEasyCloud?.client || window.shopEasySupabase || null;
+
+    // Supabase session/profile is authoritative. This prevents another browser user's profile/photo
+    // from remaining visible after accounts are switched on the same device.
+    try {
+      if (client) {
+        const { data: sessionData } = await client.auth.getSession();
+        const authUser = sessionData?.session?.user;
+        if (authUser) {
+          const { data: profile } = await client.from('profiles').select('*').eq('id', authUser.id).maybeSingle();
+          user = {
+            ...(user && String(user.id)===String(authUser.id) ? user : {}),
+            id: authUser.id, cloudId: authUser.id,
+            name: profile?.full_name || authUser.user_metadata?.full_name || authUser.email?.split('@')[0] || 'ShopEasy User',
+            email: authUser.email || '', phone: profile?.phone || authUser.user_metadata?.phone || '',
+            role: profile?.role || 'customer', photo: profile?.avatar_url || '',
+            dob: profile?.dob || '', gender: profile?.gender || '', address: profile?.address || '',
+            city: profile?.city || '', state: profile?.state || '', pin: profile?.pin_code || '', landmark: profile?.landmark || '',
+            joinedAt: authUser.created_at ? new Date(authUser.created_at).toLocaleDateString('en-IN') : '', cloudSynced: true
+          };
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          window.dispatchEvent(new CustomEvent('shopeasy:user-changed',{detail:user}));
+        }
+      }
+    } catch (error) { console.warn('Profile session load:', error); }
+
     if (!user) { location.href = 'login.html'; return; }
-
     const fields = ['name','phone','email','dob','gender','address','city','state','pin','landmark'];
-    fields.forEach(key => {
-      const element = document.getElementById('edit' + key.charAt(0).toUpperCase() + key.slice(1));
-      if (element) element.value = user[key] || '';
+    const fill = () => fields.forEach(key => {
+      const el=document.getElementById('edit'+key.charAt(0).toUpperCase()+key.slice(1));
+      if(el) el.value=user[key]||'';
     });
-    const name = user.name || 'ShopEasy User';
-    document.getElementById('profileWelcomeName').textContent = name;
-    document.getElementById('sidebarName').textContent = name;
-    document.getElementById('sidebarMobile').textContent = user.phone ? `+91 ${user.phone}` : 'Mobile not added';
-    document.getElementById('avatarFallback').textContent = name.charAt(0).toUpperCase();
+    fill();
+    const paintIdentity = () => {
+      const name=user.name||'ShopEasy User';
+      document.getElementById('profileWelcomeName').textContent=name;
+      document.getElementById('sidebarName').textContent=name;
+      document.getElementById('sidebarMobile').textContent=user.phone?`+91 ${user.phone}`:'Mobile not added';
+      document.getElementById('avatarFallback').textContent=name.charAt(0).toUpperCase();
+      const photo=document.getElementById('profilePhoto'),fallback=document.getElementById('avatarFallback');
+      if(user.photo){photo.src=user.photo;photo.style.display='block';fallback.style.display='none';}
+      else{photo.removeAttribute('src');photo.style.display='none';fallback.style.display='grid';}
+    };
+    paintIdentity();
 
-    const photo = document.getElementById('profilePhoto');
-    if (user.photo) { photo.src = user.photo; photo.style.display = 'block'; document.getElementById('avatarFallback').style.display = 'none'; }
-    const cart = readJSON('cart', []), wishlist = readJSON('wishlist', []);
-    const total = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0);
-    document.getElementById('profileCartCount').textContent = cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
-    document.getElementById('profileWishlistCount').textContent = wishlist.length;
-    document.getElementById('profileCartValue').textContent = '₹' + total.toLocaleString('en-IN');
+    const cart=readJSON('cart',[]),wishlist=readJSON('wishlist',[]);
+    const total=cart.reduce((sum,item)=>sum+(Number(item.price)||0)*(Number(item.quantity)||1),0);
+    document.getElementById('profileCartCount').textContent=cart.reduce((sum,item)=>sum+(Number(item.quantity)||1),0);
+    document.getElementById('profileWishlistCount').textContent=wishlist.length;
+    document.getElementById('profileCartValue').textContent='₹'+total.toLocaleString('en-IN');
 
-    document.getElementById('photoInput').addEventListener('change', event => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (file.size > 1.5 * 1024 * 1024) { notify('Please select a profile photo smaller than 1.5 MB.'); return; }
-      const reader = new FileReader();
-      reader.onload = () => { photo.src = reader.result; photo.style.display = 'block'; document.getElementById('avatarFallback').style.display = 'none'; };
-      reader.readAsDataURL(file);
+    const photo=document.getElementById('profilePhoto');
+    document.getElementById('photoInput').addEventListener('change',event=>{
+      const file=event.target.files?.[0]; if(!file)return;
+      if(file.size>1.5*1024*1024){notify('Please select a profile photo smaller than 1.5 MB.');return;}
+      const reader=new FileReader(); reader.onload=()=>{photo.src=reader.result;photo.style.display='block';document.getElementById('avatarFallback').style.display='none';}; reader.readAsDataURL(file);
     });
 
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const updated = { ...user };
-      fields.forEach(key => {
-        const element = document.getElementById('edit' + key.charAt(0).toUpperCase() + key.slice(1));
-        updated[key] = element?.value.trim() || '';
-      });
-      if (!/^[6-9]\d{9}$/.test(updated.phone)) { notify('Please enter a valid 10-digit mobile number.'); return; }
-      if (updated.pin && !/^\d{6}$/.test(updated.pin)) { notify('The PIN code must contain exactly 6 digits.'); return; }
-      if (photo.src && photo.style.display === 'block') updated.photo = photo.src;
-      localStorage.setItem('currentUser', JSON.stringify(updated));
-      const users = readJSON('shopEasyUsers', []);
-      const index = users.findIndex(item => item.id === updated.id || (updated.phone && item.phone === updated.phone));
-      if (index >= 0) users[index] = updated; else users.push(updated);
-      localStorage.setItem('shopEasyUsers', JSON.stringify(users));
-      document.getElementById('profileWelcomeName').textContent = updated.name;
-      document.getElementById('sidebarName').textContent = updated.name;
-      document.getElementById('sidebarMobile').textContent = `+91 ${updated.phone}`;
-      notify('Your profile details have been updated successfully.');
+    form.addEventListener('submit',async event=>{
+      event.preventDefault(); let updated={...user};
+      fields.forEach(key=>{const el=document.getElementById('edit'+key.charAt(0).toUpperCase()+key.slice(1));updated[key]=el?.value?.trim?.()||'';});
+      if(!/^[6-9]\d{9}$/.test(updated.phone)){notify('Please enter a valid 10-digit mobile number.');return;}
+      if(updated.pin&&!/^\d{6}$/.test(updated.pin)){notify('The PIN code must contain exactly 6 digits.');return;}
+      if(photo.src&&photo.style.display==='block')updated.photo=photo.src;
+      const button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;
+      let cloudOk=false;
+      try{
+        if(client&&updated.id){
+          const payload={full_name:updated.name,phone:updated.phone,avatar_url:updated.photo||null,dob:updated.dob||null,gender:updated.gender||null,address:updated.address||null,city:updated.city||null,state:updated.state||null,pin_code:updated.pin||null,landmark:updated.landmark||null,updated_at:new Date().toISOString()};
+          const {error}=await client.from('profiles').update(payload).eq('id',updated.id); if(error)throw error; cloudOk=true;
+        }
+      }catch(error){console.warn('Profile save:',error); if(/duplicate|phone|unique/i.test(error.message||'')){notify('This mobile number is already used by another account.');if(button)button.disabled=false;return;}}
+      user=updated;localStorage.setItem('currentUser',JSON.stringify(updated));window.dispatchEvent(new CustomEvent('shopeasy:user-changed',{detail:updated}));paintIdentity();
+      if(button)button.disabled=false;notify(cloudOk?'Profile saved securely to your account.':'Profile saved locally. Cloud sync is pending.');
     });
   }
 
@@ -2545,7 +2601,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function calculateCoupon(code, subtotal) {
-    const rule = couponRules[code];
+    const customCoupons = readStore('shopEasyCustomCoupons', {});
+    const rule = couponRules[code] || customCoupons[code];
     if (!rule) return { valid: false, discount: 0, message: 'Invalid coupon code.' };
     if (rule.min && subtotal < rule.min) return { valid: false, discount: 0, message: `Minimum order ${formatPrice(rule.min)} required.` };
     let discount = 0;
@@ -2598,7 +2655,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.renderCheckout = function () { originalRenderCheckout(); setTimeout(updateCouponTotals, 0); };
   }
 
-  window.placeOrder = function (event) {
+  window.placeOrder = async function (event) {
     event.preventDefault();
     const currentCart = readStore('cart', []);
     if (!currentCart.length) { showNotification('Your cart is empty.'); return; }
@@ -2643,6 +2700,7 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem('cart', JSON.stringify([]));
     if (typeof cart !== 'undefined') cart = [];
     if (typeof saveCart === 'function') saveCart();
+    if (window.ShopEasyV55?.decrementStock) { try { await window.ShopEasyV55.decrementStock(currentCart); } catch (e) { console.warn('Stock sync failed', e); } }
     location.href = 'order-success.html';
   };
 
@@ -2678,7 +2736,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function reviewKey() {
-    const id = Number(new URLSearchParams(location.search).get('id')) || 1;
+    const id = String(new URLSearchParams(location.search).get('id') || '1');
     return `shopEasyReviews_${id}`;
   }
 
@@ -2729,6 +2787,7 @@ document.addEventListener("DOMContentLoaded", () => {
   'use strict';
 
   const STORAGE_KEY = 'shopEasyLanguage';
+  try { localStorage.setItem(STORAGE_KEY, 'en'); } catch (_) {}
   const translations = {
     'Home': 'होम', 'Shop': 'शॉप', 'Categories': 'श्रेणियाँ', 'Deals': 'ऑफर',
     'New Arrivals': 'नए उत्पाद', 'Best Sellers': 'सबसे लोकप्रिय', 'About': 'हमारे बारे में',
@@ -2822,7 +2881,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function applyRoleNavigation() {
         const user = readCurrentUser();
-        const isAdmin = user?.role === 'admin';
+        const isAdmin = ['owner','manager','admin'].includes(user?.role);
 
         document.querySelectorAll('a[href="admin.html"], a[href="vendor.html"]').forEach(link => {
             const item = link.closest('li');
@@ -2875,7 +2934,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function injectDock(){
     if(document.querySelector('.se-premium-dock')) return;
-    const user=currentUser(); const admin=user?.role==='admin';
+    const user=currentUser(); const admin=['owner','manager','admin'].includes(user?.role);
     const wrap=document.createElement('div'); wrap.className='se-premium-dock';
     wrap.innerHTML=`<div class="se-dock-panel" id="seDockPanel"><div class="se-dock-top"><h3>Quick Access</h3><a href="notifications.html">${unreadCount()} new</a></div><div class="se-dock-user"><div class="se-dock-avatar">${initials(user?.name || (admin?'Admin':'Guest'))}</div><div><b>${user?.name || (admin?'Administrator':'ShopEasy Guest')}</b><small>${admin?'Admin + Vendor access':user?'Customer account':'Login for full access'}</small></div></div><div class="se-dock-links"><a href="${user?'profile.html':'login.html'}"><i class="fas fa-user"></i> ${user?'Profile':'Login'}</a><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a><a href="rewards.html"><i class="fas fa-gift"></i> Rewards</a><a href="orders.html"><i class="fas fa-box"></i> Orders</a>${admin?'<a href="admin.html"><i class="fas fa-shield-halved"></i> Admin</a><a href="vendor.html"><i class="fas fa-store"></i> Vendor</a>':''}</div></div><button class="se-dock-button" id="seDockButton" aria-label="Open quick access"><i class="fas fa-bolt"></i>${unreadCount()?'<span class="se-dot"></span>':''}</button>`;
     document.body.appendChild(wrap);

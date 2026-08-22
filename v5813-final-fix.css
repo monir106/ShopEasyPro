@@ -1,0 +1,26 @@
+/* ShopEasy Pro V5.8.13 — clean brand + profile layout */
+.logo .se-brand-logo{display:inline-flex!important;align-items:center!important;gap:10px!important;text-decoration:none!important;white-space:nowrap!important;overflow:visible!important}
+.logo .se-brand-logo img{width:50px!important;height:50px!important;flex:0 0 50px!important;object-fit:contain!important;object-position:center!important;border-radius:15px!important;background:#06152f!important;padding:2px!important;box-shadow:0 6px 18px rgba(7,26,60,.18)!important}
+.logo .se-brand-name{display:flex!important;align-items:baseline!important;font-size:23px!important;line-height:1!important;letter-spacing:-1px!important}
+.logo .se-brand-name b{color:#071a3c!important}.logo .se-brand-name strong{color:#f59e0b!important}.logo .se-brand-name em{font-size:9px!important;padding:4px 7px!important;margin-left:5px!important;background:linear-gradient(135deg,#0a63e8,#7c3aed)!important;color:#fff!important;border-radius:999px!important;font-style:normal!important}
+
+/* Profile becomes a full-width, no-empty-gutter layout */
+.advanced-profile-layout{width:min(1280px,calc(100% - 32px))!important;display:grid!important;grid-template-columns:1fr!important;gap:18px!important;align-items:start!important;margin:22px auto 0!important}
+.advanced-profile-sidebar{position:static!important;top:auto!important;align-self:auto!important;min-height:0!important;height:auto!important;padding:20px 22px!important;display:grid!important;grid-template-columns:auto minmax(150px,220px) minmax(0,1fr)!important;align-items:center!important;gap:18px!important;text-align:left!important;overflow:visible!important;border-radius:22px!important}
+.advanced-profile-sidebar:after{display:none!important}
+.avatar-editor{width:82px!important;margin:0!important}.profile-photo-wrap{width:82px!important;height:82px!important;font-size:30px!important;border-width:4px!important}.avatar-editor label{width:30px!important;height:30px!important;font-size:12px!important}
+.advanced-profile-sidebar h2{margin:0 0 3px!important;font-size:20px!important}.advanced-profile-sidebar>p{margin:0 0 8px!important;font-size:13px!important}.verified-chip{margin:0!important;padding:6px 10px!important}
+.profile-side-links{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex-wrap:wrap!important;text-align:left!important;position:static!important}
+.profile-side-links a,.profile-side-links button{padding:10px 12px!important;border-radius:10px!important;white-space:nowrap!important;margin:0!important;font-size:12px!important;background:#f8f7fc!important;border:1px solid #ece8f5!important}
+.profile-side-links a.active{background:#ede9fe!important;border-color:#ddd6fe!important}
+.profile-side-links button{background:#fff5f5!important;border-color:#fee2e2!important}
+.advanced-profile-content{width:100%!important;min-width:0!important}.profile-summary-cards{margin-bottom:18px!important}.profile-form-card{padding:24px!important}.profile-help-zone,.se-profile-install-panel{width:min(1280px,calc(100% - 32px))!important;margin-left:auto!important;margin-right:auto!important}
+
+@media(max-width:900px){
+ .logo .se-brand-logo img{width:44px!important;height:44px!important;flex-basis:44px!important;border-radius:13px!important}.logo .se-brand-name{font-size:20px!important}
+ .advanced-profile-sidebar{grid-template-columns:auto 1fr!important}.profile-side-links{grid-column:1/-1!important;justify-content:flex-start!important}.advanced-profile-layout{width:min(100% - 22px,1280px)!important}
+}
+@media(max-width:560px){
+ .logo .se-brand-logo{gap:7px!important}.logo .se-brand-logo img{width:38px!important;height:38px!important;flex-basis:38px!important;border-radius:11px!important}.logo .se-brand-name{font-size:17px!important}.logo .se-brand-name em{font-size:7px!important;padding:3px 5px!important;margin-left:3px!important}
+ .advanced-profile-layout{width:calc(100% - 16px)!important}.advanced-profile-sidebar{grid-template-columns:auto 1fr!important;padding:16px!important;gap:12px!important}.avatar-editor{width:68px!important}.profile-photo-wrap{width:68px!important;height:68px!important;font-size:25px!important}.profile-side-links{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important}.profile-side-links a,.profile-side-links button{justify-content:flex-start!important;width:100%!important;white-space:normal!important}.profile-help-zone,.se-profile-install-panel{width:calc(100% - 16px)!important}
+}
