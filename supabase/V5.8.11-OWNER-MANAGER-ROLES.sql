@@ -1,0 +1,2 @@
+-- Deprecated because this project uses public.app_role enum.
+-- Run V5.8.11.1-STEP1-ADD-ROLES.sql first, then V5.8.11.1-STEP2-OWNER-MANAGER.sql.
